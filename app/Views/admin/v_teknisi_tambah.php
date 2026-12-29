@@ -1,65 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Teknisi - Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+<?= $this->extend('layout') ?>
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            
-            <a href="<?= base_url('admin/teknisi') ?>" class="btn btn-secondary mb-3">&laquo; Kembali</a>
-
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0">Form Tambah Teknisi Baru</h5>
-                </div>
-                <div class="card-body p-4">
-                    <form action="<?= base_url('admin/teknisi/simpan') ?>" method="post">
-                        
-                        <div class="mb-3">
-                            <label class="form-label">Nama Lengkap</label>
-                            <input type="text" name="nama_lengkap" class="form-control" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Username (Untuk Login)</label>
-                            <input type="text" name="username" class="form-control" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input type="password" name="password" class="form-control" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Nomor WhatsApp/Telepon</label>
-                            <input type="number" name="no_telp" class="form-control" required>
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="form-label">Spesialisasi</label>
-                            <select name="spesialisasi" class="form-select" required>
-                                <option value="">-- Pilih Spesialisasi --</option>
-                                <option value="Mesin">Mesin</option>
-                                <option value="Kelistrikan">Kelistrikan</option>
-                                <option value="Ban & Velg">Ban & Velg</option>
-                                <option value="AC & Pendingin">AC & Pendingin</option>
-                                <option value="Umum">Umum</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary w-100">Simpan Data Teknisi</button>
-                    </form>
-                </div>
-            </div>
-
-        </div>
-    </div>
+<?= $this->section('content') ?>
+<div class="bp-page-header">
+  <div>
+    <h1 class="bp-page-title">Tambah Teknisi Baru</h1>
+    <p class="bp-page-subtitle">Daftarkan akun teknisi untuk mengakses jadwal tugas harian bengkel.</p>
+    <ul class="bp-breadcrumb">
+      <li><a href="<?= base_url('admin/dashboard') ?>">Home</a></li>
+      <li><a href="<?= base_url('admin/teknisi') ?>">Data Teknisi</a></li>
+      <li class="active">Tambah</li>
+    </ul>
+  </div>
+  <a href="<?= base_url('admin/teknisi') ?>" class="btn btn-light-outline px-3 py-2">
+    <i class="bi bi-arrow-left me-1"></i> Kembali
+  </a>
 </div>
 
-</body>
-</html>
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="bp-card">
+      <div class="bp-card-header">
+        <h5 class="bp-card-title">
+          <i class="bi bi-person-plus-fill text-primary"></i>
+          <span>Informasi Akun &amp; Spesialisasi</span>
+        </h5>
+      </div>
+      <div class="bp-card-body">
+        <form action="<?= base_url('admin/teknisi/simpan') ?>" method="post">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="tekNama" class="form-label">Nama Lengkap</label>
+              <input type="text" id="tekNama" name="nama_lengkap" class="form-control" placeholder="Contoh: Budi Santoso" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="tekTelp" class="form-label">Nomor WhatsApp / Telepon</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-whatsapp text-success"></i></span>
+                <input type="tel" id="tekTelp" name="no_telp" class="form-control" placeholder="081234567890" required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="tekUsername" class="form-label">Username (Untuk Login)</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-at"></i></span>
+                <input type="text" id="tekUsername" name="username" class="form-control" placeholder="budi.teknisi" required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="tekPassword" class="form-label">Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" id="tekPassword" name="password" class="form-control border-end-0" placeholder="Minimal 6 karakter" required>
+                <button type="button" class="input-group-text bp-password-toggle" data-toggle-password="tekPassword" aria-label="Tampilkan password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label for="tekSpesialisasi" class="form-label">Spesialisasi</label>
+              <select id="tekSpesialisasi" name="spesialisasi" class="form-select" required>
+                <option value="">-- Pilih Spesialisasi --</option>
+                <option value="Mesin">Mesin</option>
+                <option value="Kelistrikan">Kelistrikan</option>
+                <option value="Ban &amp; Velg">Ban &amp; Velg</option>
+                <option value="AC &amp; Pendingin">AC &amp; Pendingin</option>
+                <option value="Umum">Umum</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <a href="<?= base_url('admin/teknisi') ?>" class="btn btn-light-outline px-4">Batal</a>
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-check2-circle me-1"></i> Simpan Data Teknisi
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<?= $this->endSection() ?>

@@ -1,94 +1,55 @@
 <?php
-$hlm = "Home";
-if(uri_string()!=""){
-  $hlm = ucwords(uri_string());
+$hlm = 'Dashboard';
+if (uri_string() !== '') {
+    $segments = explode('/', uri_string());
+    $hlm = ucwords(str_replace(['-', '_'], ' ', end($segments)));
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>- Bengkelpedia - <?php echo $hlm ?></title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>Bengkelpedia &mdash; <?= esc($hlm) ?></title>
+  <meta content="Sistem booking dan manajemen layanan bengkel modern" name="description">
 
   <!-- Favicons -->
-  <link href="<?= base_url()?>NiceAdmin/assets/img/favicon.png" rel="icon">
-  <link href="<?= base_url()?>NiceAdmin/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="<?= base_url('NiceAdmin/assets/img/favicon.png') ?>" rel="icon">
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="<?= base_url()?>NiceAdmin/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= base_url()?>NiceAdmin/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="<?= base_url()?>NiceAdmin/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="<?= base_url()?>NiceAdmin/assets/vendor/quill/quill.snow.css" rel="stylesheet">
-  <link href="<?= base_url()?>NiceAdmin/assets/vendor/quill/quill.bubble.css" rel="stylesheet">
-  <link href="<?= base_url()?>NiceAdmin/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <!-- CSS Error ganda di sini sudah diperbaiki -->
-  <link href="<?= base_url()?>NiceAdmin/assets/vendor/simple-datatables/style.css" rel="stylesheet">
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- Template Main CSS File -->
-  <link href="<?= base_url()?>NiceAdmin/assets/css/style.css" rel="stylesheet">
+  <!-- Bengkelpedia Custom Design System -->
+  <link href="<?= base_url('assets/css/bengkelpedia.css') ?>" rel="stylesheet">
 </head>
 
 <body>
 
-  <?= $this->include('components/header') ?>
-  <?= $this->include('components/sidebar') ?>
+  <?= $this->include('Components/header') ?>
+  <?= $this->include('Components/sidebar') ?>
+  <div id="bpSidebarBackdrop" class="bp-sidebar-backdrop"></div>
 
-  <main id="main" class="main">
+  <main id="main" class="bp-main">
+    <div class="container-fluid px-0">
+      <?= $this->renderSection('content') ?>
+    </div>
+  </main>
 
-    <div class="pagetitle">
-      <h1><?php echo $hlm ?></h1>
-      <nav>
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">Home</li>
-          <?php if($hlm != "Home"){ ?>
-            <li class="breadcrumb-item"><?php echo $hlm ?></li> 
-          <?php } ?> 
-        </ol>
-      </nav>
-    </div><!-- End Page Title -->
+  <?= $this->include('Components/footer') ?>
 
-    <section class="section">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="card">
-            <div class="card-body">
-              <h5 class="card-title"><?php echo $hlm ?></h5>
-              <!-- Render Section yang benar hanya satu ini -->
-              <?= $this->renderSection('content') ?>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main><!-- End #main -->
-
-  <!-- Di sinilah Footer dipanggil -->
-  
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/apexcharts/apexcharts.min.js"></script>
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/chart.js/chart.umd.js"></script>
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/echarts/echarts.min.js"></script>
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/quill/quill.min.js"></script>
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/simple-datatables/simple-datatables.js"></script>
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/tinymce/tinymce.min.js"></script>
-  <script src="<?= base_url()?>NiceAdmin/assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="<?= base_url()?>NiceAdmin/assets/js/main.js"></script>
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bengkelpedia UI Helpers -->
+  <script src="<?= base_url('assets/js/bengkelpedia.js') ?>"></script>
+  <?= $this->renderSection('scripts') ?>
 
 </body>
 

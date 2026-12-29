@@ -65,7 +65,15 @@ class AdminController extends BaseController
         }
 
         $data = [
-            'ai_insight' => $ai_insight
+            'ai_insight' => $ai_insight,
+            'total_booking' => count($allBooking = $this->bookingModel->getAllBooking()),
+            'booking_menunggu' => count(array_filter($allBooking, static fn($b) => ($b['status'] ?? '') === 'Menunggu')),
+            'booking_proses' => count(array_filter($allBooking, static fn($b) => ($b['status'] ?? '') === 'Proses')),
+            'booking_selesai' => count(array_filter($allBooking, static fn($b) => ($b['status'] ?? '') === 'Selesai')),
+            'total_layanan' => (new \App\Models\LayananModel())->countAll(),
+            'total_teknisi' => count($allTeknisi = $this->userModel->where('role', 'teknisi')->findAll()),
+            'teknisi_hadir' => count(array_filter($allTeknisi, static fn($t) => ($t['status_kehadiran'] ?? '') === 'Hadir')),
+            'booking_terbaru' => array_slice($allBooking, 0, 5),
         ];
 
         return view('admin/v_dashboard', $data); 
